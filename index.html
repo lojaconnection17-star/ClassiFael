@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassiFael - Guia de Comércio e Serviços</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #7f8c8d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .slogan {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn-anunciar {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-anunciar:hover {
+            background-color: #c0392b;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            max-width: 700px;
+            margin: 2rem auto 0;
+            background-color: white;
+            border-radius: 50px;
+            padding: 10px;
+            display: flex;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Categorias */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            background-color: var(--light-color);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        .category-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Destaques */
+        .featured-companies {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .company-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .company-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .company-header h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .company-category {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .company-body {
+            padding: 1.5rem;
+        }
+
+        .company-contact {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-color);
+        }
+
+        /* Como funciona */
+        .how-it-works {
+            background-color: var(--light-color);
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .step-number {
+            background-color: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+
+            .search-box input,
+            .search-box button {
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+
+            .steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <div>
+                    <div>Classi<span>Fael</span></div>
+                    <div class="slogan">Seu guia de comércio e serviços</div>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#categorias"><i class="fas fa-list"></i> Categorias</a></li>
+                    <li><a href="#destaques"><i class="fas fa-star"></i> Destaques</a></li>
+                    <li><a href="#como-funciona"><i class="fas fa-question-circle"></i> Como funciona</a></li>
+                    <li><a href="#contato"><i class="fas fa-envelope"></i> Contato</a></li>
+                </ul>
+            </nav>
+
+            <a href="#" class="btn-anunciar">
+                <i class="fas fa-bullhorn"></i> Anunciar Agora
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Encontre as melhores empresas da sua cidade</h1>
+            <p>O ClassiFael é o guia completo de comércio e serviços. Encontre facilmente empresas locais, serviços
+                especializados e promoções exclusivas.</p>
+
+            <div class="search-box">
+                <input type="text" placeholder="O que você está procurando? Ex: mecânica, restaurante, consultório...">
+                <input type="text" placeholder="Em qual cidade?">
+                <button><i class="fas fa-search"></i> Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="container" id="categorias">
+        <h2 class="section-title">Navegue por <span>Categorias</span></h2>
+
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Alimentação</h3>
+                <p>Restaurantes, bares, lanchonetes, mercados e muito mais</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>Automotivo</h3>
+                <p>Oficinas, concessionárias, lava-rápido, peças e acessórios</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Construção</h3>
+                <p>Materiais de construção, arquitetos, engenheiros, pedreiros</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>Saúde</h3>
+                <p>Médicos, dentistas, clínicas, farmácias, laboratórios</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Educação</h3>
+                <p>Escolas, cursos, idiomas, reforço escolar, faculdades</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Serviços</h3>
+                <p>Advogados, contadores, consertos, limpeza, mudanças</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Beleza</h3>
+                <p>Salões de beleza, barbearias, estética, spa, manicure</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Assistência Técnica</h3>
+                <p>Conserto de eletrônicos, eletrodomésticos, celulares</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empresas em Destaque -->
+    <section class="container" id="destaques">
+        <h2 class="section-title">Empresas em <span>Destaque</span></h2>
+
+        <div class="featured-companies">
+            <div class="company-card">
+                <div class="company-header">
+                    <h3>Restaurante Sabor & Arte</h3>
+                    <p>Culinária italiana e brasileira</p>
+                    <div class="company-category">Alimentação</div>
+                </div>
+                <div class="company-body">
+                    <p>Ambiente aconchegante com pratos especiais preparados por chefs renomados. Delivery disponível.
+                    </p>
+                    <div class="company-contact">
+                        <div class="contact-info">
+                            <i class="fas fa-phone"></i>
+                            <span>(48) 3456-7890</span>
+                        </div>
+                        <div class="contact-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Centro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="company-card">
+                <div class="company-header">
+                    <h3>AutoCenter Master</h3>
+                    <p>Oficina especializada em carros importados</p>
+                    <div class="company-category">Automotivo</div>
+                </div>
+                <div class="company-body">
+                    <p>Serviços de mecânica geral, funilaria, pintura e revisão preventiva. Atendimento com agendamento.
+                    </p>
+                    <div class="company-contact">
+                        <div class="contact-info">
+                            <i class="fas fa-phone"></i>
+                            <span>(48) 3789-1234</span>
+                        </div>
+                        <div class="contact-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Zona Norte</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="company-card">
+                <div class="company-header">
+                    <h3>Clínica Saúde Total</h3>
+                    <p>Consultas médicas e exames laboratoriais</p>
+                    <div class="company-category">Saúde</div>
+                </div>
+                <div class="company-body">
+                    <p>Atendimento em diversas especialidades médicas. Exames laboratoriais com resultados rápidos.</p>
+                    <div class="company-contact">
+                        <div class="contact-info">
+                            <i class="fas fa-phone"></i>
+                            <span>(48) 3567-8901</span>
+                        </div>
+                        <div class="contact-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Zona Sul</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <h2 class="section-title">Como <span>Funciona</span></h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Encontre</h3>
+                    <p>Busque empresas por categoria, serviço ou localização. Use nosso sistema de busca avançada.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Compare</h3>
+                    <p>Veja avaliações, fotos, localização e preços. Escolha a melhor opção para suas necessidades.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Contate</h3>
+                    <p>Entre em contato diretamente com a empresa por telefone, WhatsApp ou formulário de contato.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Avalie</h3>
+                    <p>Depois de utilizar o serviço, volte e deixe sua avaliação para ajudar outros consumidores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ClassiFael</h3>
+                    <p>O guia completo de comércio e serviços da sua cidade. Conectamos empresas a clientes desde 2023.
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i> Av. Principal, 123 - Centro<br>
+                        <i class="fas fa-phone"></i> (48) 99916-2232<br>
+                        <i class="fas fa-envelope"></i> contato@classifael.com.br
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Página Inicial</a></li>
+                        <li><a href="#categorias">Categorias</a></li>
+                        <li><a href="#destaques">Empresas em Destaque</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#">Anunciar no ClassiFael</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Categorias Populares</h3>
+                    <ul>
+                        <li><a href="#">Restaurantes</a></li>
+                        <li><a href="#">Mecânicas</a></li>
+                        <li><a href="#">Clínicas Médicas</a></li>
+                        <li><a href="#">Construtores</a></li>
+                        <li><a href="#">Assistência Técnica</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Redes Sociais</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 ClassiFael - Guia de Comércio e Serviços. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulação de busca
+        document.querySelector('.search-box button').addEventListener('click', function () {
+            const busca = document.querySelector('.search-box input[type="text"]').value;
+            const cidade = document.querySelectorAll('.search-box input[type="text"]')[1].value;
+
+            if (busca.trim() !== '' || cidade.trim() !== '') {
+                alert(`Buscando por "${busca}" em ${cidade || "sua cidade"}...\n\nEm uma aplicação real, esta ação redirecionaria para uma página de resultados.`);
+            } else {
+                alert('Digite algo para buscar ou selecione uma cidade.');
+            }
+        });
+
+        // Animações simples ao rolar a página
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Aplicar animação aos cards
+            const cards = document.querySelectorAll('.category-card, .company-card, .step');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+
+            // Botão "Anunciar Agora"
+            document.querySelector('.btn-anunciar').addEventListener('click', function (e) {
+                e.preventDefault();
+                alert('Ótimo! Vamos direcionar você para a página de cadastro de empresas.\n\nEm uma aplicação real, você seria redirecionado para um formulário de cadastro.');
+            });
+        });
+    </script>
+</body>
+
+</html>
